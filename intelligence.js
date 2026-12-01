@@ -269,7 +269,9 @@
   function saveComplaints(records) { return safeWrite(STORAGE.complaints, records.map(record => normalizeComplaint(record)).filter(Boolean)); }
   function loadInterventions() {
     const records = safeRead(STORAGE.interventions, []);
-    return Array.isArray(records) ? records.filter(item => item && /^[A-Z0-9-]{1,100}$/i.test(String(item.id || ''))) : [];
+    return Array.isArray(records) ? records.filter(item => item && /^[A-Z0-9-]{1,100}$/i.test(String(item.id || '')) &&
+      ['Proposed', 'Accepted', 'Rejected', 'Implemented'].includes(item.status) &&
+      Array.isArray(item.history || []) && Array.isArray(item.evidence || [])) : [];
   }
   function saveInterventions(records) { return safeWrite(STORAGE.interventions, records); }
   function upsertIntervention(records, update) {

@@ -12,7 +12,15 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>. Keep the server terminal open while using the app. Stop it with `Ctrl+C`.
 
-The page loads Leaflet, map tiles, and web fonts from external CDNs/services, so maps and fonts need an internet connection. Core page assets are local.
+### External dependencies
+
+- **Leaflet 1.9.4** — CSS and JavaScript from cdnjs (`cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/`). Used for interactive maps. Map tiles are fetched separately from OpenStreetMap at runtime.
+- **Fraunces and DM Sans** — Google Fonts CSS (`fonts.googleapis.com`) with font files served by Google Fonts. Typography falls back when the service is unavailable.
+- **OpenStreetMap tiles** — `tile.openstreetmap.org`; map images are runtime tile requests, not bundled assets.
+
+Leaflet URLs are version-pinned. The current page does not yet include verified Subresource Integrity hashes for Leaflet. Do not add guessed hashes: verify each exact CDN asset against its publisher/CDN metadata before adding `integrity` and `crossorigin="anonymous"`. Google Fonts CSS is a stylesheet endpoint whose returned contents may vary by browser/user agent; pinning a font package and self-hosting its files is the more dependable integrity option.
+
+Map tiles are dynamically requested and cannot use script/style SRI. Availability and usage are subject to the tile provider's service and policy.
 
 ## Demo areas
 

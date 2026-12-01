@@ -3558,7 +3558,7 @@
     :root[data-theme="dark"] [style*="background:#FEE2E2"], :root[data-theme="dark"] [style*="background: #FEE2E2"] { background: #432C2B !important; color: #F0B0AA !important; }
     :root[data-theme] :focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
     :root[data-theme] button, :root[data-theme] a, :root[data-theme] select { -webkit-tap-highlight-color: transparent; }
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       :root[data-theme] #nav { height: auto; min-height: 60px; padding: 10px 16px; }
       :root[data-theme] #nav .nav-right { gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
       :root[data-theme] .nav-right .theme-toggle span { display: none; }
@@ -3577,6 +3577,20 @@
 
     /* Final interface polish: shared rhythm, calmer surfaces and adaptable controls. */
     :root {
+      --forest: #B6E34B;
+      --forest-deep: #91BD32;
+      --saffron: #74805F;
+      --saffron-2: #606B4E;
+      --saffron-bg: #EEF1E5;
+      --charcoal: #202421;
+      --muted: #66716A;
+      --off: #F4F2EA;
+      --off-2: #ECEBE3;
+      --border: #D9DCD3;
+      --border-2: #C2C8BD;
+      --font-d: 'Fraunces', Georgia, serif;
+      --r: 8px;
+      --r-lg: 12px;
       --space-section: clamp(24px, 3vw, 40px);
       --surface-radius: 16px;
       --surface-shadow: 0 8px 24px rgba(25, 45, 35, .055);
@@ -3598,6 +3612,51 @@
     .form-inp, .form-sel, .form-ta, button { transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
     :root[data-theme] :focus-visible { outline-offset: 3px; }
     :root[data-theme="dark"] .intelligence-card { background: var(--white); }
+    :root[data-theme="dark"] {
+      --forest: #C4F15B;
+      --forest-deep: #A8D845;
+      --saffron: #B7C68C;
+      --saffron-2: #A4B47B;
+      --saffron-bg: #30362A;
+      --charcoal: #F0F1EB;
+      --muted: #A6ADA5;
+      --off: #151816;
+      --off-2: #202421;
+      --white: #202522;
+      --border: #343A35;
+      --border-2: #4A524B;
+      --page-surface: #151816;
+    }
+    #nav { background: var(--off); border-bottom: 1px solid var(--border); box-shadow: none; }
+    .hero { background: var(--off); min-height: 680px; }
+    .hero-h1 { font-family: var(--font-d); font-size: clamp(3.4rem, 7vw, 6.6rem); line-height: .98; letter-spacing: -.045em; max-width: 850px; }
+    .hero-h1 .s, .hero-h1 .g { color: var(--forest); }
+    .hero-sub { max-width: 620px; }
+    .hero-btn-p, .btn-nav { background: #202421; color: #fff; box-shadow: none; }
+    .hero-btn-p:hover, .btn-nav:hover { background: #343A35; }
+    .hero-btn-s { border-color: var(--border-2); color: var(--ink); }
+    .dot-live, .live-dot { background: var(--forest); }
+    .live-badge { background: var(--saffron-bg); color: var(--ink); }
+    .editorial-section { padding: clamp(52px, 8vw, 104px) max(24px, calc((100vw - 1240px)/2)); background: var(--off); border-top: 1px solid var(--border); }
+    .editorial-heading { max-width: 760px; margin-bottom: 36px; }
+    .editorial-kicker, .workflow-grid article > span { display: block; color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .editorial-heading h2, .editorial-access h2 { margin: 12px 0; color: var(--ink); font: 500 clamp(2rem, 4vw, 3.5rem)/1.05 var(--font-d); letter-spacing: -.025em; }
+    .editorial-heading p, .editorial-access p { max-width: 62ch; color: var(--ink-light); line-height: 1.7; }
+    .workflow-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .workflow-grid article { padding: 24px 20px 28px 0; }
+    .workflow-grid article + article { border-left: 1px solid var(--border); padding-left: 20px; }
+    .workflow-grid h3, .preview-grid h3 { margin: 20px 0 8px; color: var(--ink); font: 500 1.35rem var(--font-d); }
+    .workflow-grid p, .preview-grid p { color: var(--ink-light); font-size: .9rem; line-height: 1.65; }
+    .intelligence-preview { background: var(--white); }
+    .preview-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(24px,5vw,72px); }
+    #landing-cluster-preview { margin-top: 16px; }
+    .landing-cluster { padding: 16px 0; border-top: 1px solid var(--border); }
+    .landing-cluster strong { display: block; color: var(--ink); }
+    .landing-cluster span { display: block; margin-top: 5px; color: var(--ink-light); font-size: .8rem; }
+    .editorial-access { display:flex; justify-content:space-between; align-items:center; gap:24px; padding: clamp(32px,6vw,72px) max(24px, calc((100vw - 1240px)/2)); border-top:1px solid var(--border); background:var(--white); }
+    .editorial-access > div:last-child { display:flex; gap:10px; flex-wrap:wrap; }
+    .officer-access { background: var(--off-2); }
+    :root[data-theme="dark"] .hero-btn-p, :root[data-theme="dark"] .btn-nav { background: var(--forest); color: #17200E; }
     @media (max-width: 760px) {
       #nav { gap: 8px; }
       #nav .logo { flex-shrink: 0; }
@@ -3614,6 +3673,11 @@
       .admin-filter-row select.form-inp { flex: 1 1 100%; width: 100%; }
       .intelligence-grid { gap: 16px; }
       .intelligence-actions button { flex: 1 1 auto; }
+      .workflow-grid { grid-template-columns: 1fr 1fr; }
+      .workflow-grid article:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); }
+      .workflow-grid article:nth-child(4) { border-top: 1px solid var(--border); }
+      .preview-grid { grid-template-columns: 1fr; }
+      .editorial-access { align-items:flex-start; flex-direction:column; }
     }
     @media (max-width: 420px) {
       #nav .logo-text { font-size: .95rem; }
@@ -3621,6 +3685,107 @@
       #nav .nav-right .theme-toggle { padding-inline: 8px; }
       .admin-stats { grid-template-columns: 1fr 1fr; }
       .admin-filter-row { gap: 7px; }
+    }
+    /* Navy / ivory / electric-blue editorial identity. */
+    :root {
+      --forest: #354FE5;
+      --forest-deep: #283FC4;
+      --sage: #858B9A;
+      --gold: #858B9A;
+      --charcoal: #171C2B;
+      --muted: #626A7B;
+      --ink: #171C2B;
+      --ink-2: #20283B;
+      --ink-light: #626A7B;
+      --off: #F2F0E9;
+      --off-2: #E9E7E0;
+      --white: #FFFFFF;
+      --border: #D9D9DF;
+      --border-2: #C5C7D0;
+      --saffron: #354FE5;
+      --saffron-2: #283FC4;
+      --saffron-bg: #EEF0FF;
+      --font-d: 'Fraunces', Georgia, serif;
+    }
+    :root[data-theme="dark"] {
+      --forest: #354FE5;
+      --forest-deep: #263BB7;
+      --charcoal: #F2F0E9;
+      --muted: #A4A9B5;
+      --ink: #F2F0E9;
+      --ink-2: #D9DCE5;
+      --ink-light: #A4A9B5;
+      --off: #171C2B;
+      --off-2: #20283B;
+      --white: #20283B;
+      --border: #353B4A;
+      --border-2: #4B5262;
+      --saffron: #8090FF;
+      --saffron-2: #9AA6FF;
+      --saffron-bg: #292F50;
+      --focus-ring: 0 0 0 3px rgba(92, 113, 255, .35);
+    }
+    #nav { height: 72px; padding: 0 clamp(18px,4vw,56px); background: var(--off); backdrop-filter: none; }
+    #page-home { padding-top: 72px; }
+    #nav .logo { flex: 0 0 auto; }
+    #nav .nav-panel { display:flex; align-items:center; justify-content:flex-end; gap:clamp(16px,2.4vw,34px); min-width:0; }
+    #nav .nav-center { gap:clamp(12px,1.8vw,25px); }
+    #nav .nav-center a { color:var(--ink-light); font-size:.78rem; white-space:nowrap; }
+    #nav .nav-right { gap:8px; flex-wrap:nowrap; }
+    #nav .nav-right .btn-ghost, #nav .nav-right .btn-nav { padding:9px 12px !important; font-size:.75rem !important; white-space:nowrap; }
+    #nav .theme-toggle { min-height:36px; padding:6px 9px; }
+    .nav-menu-toggle { display:none; }
+    .hero { min-height:600px; padding-top:clamp(72px,9vw,112px); padding-bottom:clamp(56px,7vw,88px); background:var(--off); }
+    .hero-h1 .s, .hero-h1 .g { color:var(--forest); }
+    .hero-btn-p, .btn-nav { background:var(--forest); color:#fff; border-radius:7px; box-shadow:none; padding:12px 18px; font-size:.88rem; }
+    .btn-green, .btn-main, .btn-search, .form-submit, .sms-parse-btn, .v-btn-fill, .auth-act-btn.primary, .auth-act-btn.success,
+    .admin-filter-btn.active, .app-tab.active { background:var(--forest) !important; border-color:var(--forest) !important; color:#fff !important; }
+    .btn-green:hover, .btn-main:hover:not(:disabled), .btn-search:hover, .form-submit:hover { background:var(--forest-deep) !important; }
+    .hero-btn-p:hover, .btn-nav:hover { background:var(--forest-deep); transform:translateY(-1px); }
+    .hero-btn-s { padding:11px 16px; border-radius:7px; font-size:.86rem; }
+    .editorial-section { padding-block:clamp(44px,6vw,72px); }
+    .editorial-heading { margin-bottom:24px; }
+    .workflow-grid article { padding-top:20px; padding-bottom:20px; }
+    .editorial-access { padding-block:clamp(32px,4vw,50px); }
+    #home, .editorial-section, .editorial-access, #home-heatmap-section, #features, #about, #anti-corruption { scroll-margin-top:88px; }
+    #home-heatmap-section { padding-inline:clamp(18px,4vw,56px) !important; padding-bottom:52px !important; }
+    :root[data-theme="dark"] .hero-btn-p, :root[data-theme="dark"] .btn-nav { background:var(--forest); color:#fff; }
+    :root[data-theme="dark"] .btn-ghost, :root[data-theme="dark"] .btn-home, :root[data-theme="dark"] .admin-filter-btn,
+    :root[data-theme="dark"] .app-tab, :root[data-theme="dark"] .intelligence-actions button { color:var(--ink); }
+    @media (max-width: 1100px) and (min-width: 761px) {
+      #nav { padding-inline:18px; }
+      #nav .nav-panel { gap:12px; }
+      #nav .nav-center { gap:10px; }
+      #nav .nav-center a { font-size:.7rem; }
+      #nav .nav-right .btn-ghost, #nav .nav-right .btn-nav { padding-inline:8px !important; font-size:.68rem !important; }
+    }
+    @media (max-width: 900px) {
+      #page-home { padding-top:60px; }
+      #nav { height:60px; min-height:60px; padding-inline:16px; }
+      #nav .logo-mark { width:34px; height:34px; }
+      .nav-menu-toggle { display:flex; flex-direction:column; justify-content:center; gap:5px; width:42px; height:40px; margin-left:auto; border:1px solid var(--border); border-radius:7px; background:var(--white); padding:0 11px; }
+      .nav-menu-toggle span { display:block; width:18px; height:2px; background:var(--ink); }
+      #nav .nav-panel { display:none; position:absolute; top:calc(100% + 1px); left:0; right:0; padding:16px; background:var(--off); border-bottom:1px solid var(--border); box-shadow:0 14px 24px rgba(15,20,35,.12); align-items:stretch; flex-direction:column; gap:16px; }
+      #nav .nav-panel.open { display:flex; }
+      #nav .nav-center { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+      #nav .nav-center a { padding:12px 4px; border-bottom:1px solid var(--border); font-size:.84rem; }
+      #nav .nav-right { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      #nav .nav-right .theme-toggle { grid-column:1/-1; justify-self:start; }
+      #nav .nav-right .btn-ghost, #nav .nav-right .btn-nav { width:100%; min-height:42px; white-space:normal; font-size:.78rem !important; }
+      .hero { padding:70px 22px 48px; gap:28px; min-height:0; }
+      .hero-h1 { font-size:clamp(3rem,12vw,4.4rem); }
+      .hero-stats { gap:18px; flex-wrap:wrap; }
+      .editorial-heading h2, .editorial-access h2 { font-size:clamp(2rem,9vw,3rem); }
+      .editorial-section { padding-inline:22px; }
+      .editorial-access { padding-inline:22px; }
+    }
+    @media (max-width: 390px) {
+      #nav .logo-text { font-size:.92rem; }
+      .nav-menu-toggle { width:38px; }
+      .hero { padding-inline:18px; }
+      .hero-h1 { font-size:clamp(2.7rem,11.5vw,3.35rem); }
+      .workflow-grid article { padding-right:10px; }
+      .workflow-grid article + article { padding-left:10px; }
     }
   </style>
 </head>
@@ -3637,10 +3802,13 @@
         <div class="logo-mark">⚖️</div>
         <span class="logo-text">Jan<em>Adhikar</em></span>
       </a>
+      <button class="nav-menu-toggle" type="button" aria-controls="nav-panel" aria-expanded="false" aria-label="Open navigation menu" onclick="toggleLandingMenu()"><span></span><span></span></button>
+      <div class="nav-panel" id="nav-panel">
       <div class="nav-center">
-        <a href="#features">Features</a>
-        <a href="#anti-corruption">Anti-Corruption</a>
-        <a href="#about">About</a>
+        <a href="#home" onclick="closeLandingMenu()">Overview</a>
+        <a href="#how-it-works" onclick="closeLandingMenu()">How it works</a>
+        <a href="#home-intelligence" onclick="closeLandingMenu()">Intelligence</a>
+        <a href="#about" onclick="closeLandingMenu()">About</a>
       </div>
       <div class="nav-right">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" onclick="toggleTheme()">◐ <span>Dark mode</span></button>
@@ -3651,42 +3819,35 @@
         <button class="btn-ghost" onclick="showAuth('track')" data-i18n="nav_track">Track Complaint</button>
         <button class="btn-nav" onclick="showAuth('file')" data-i18n="nav_file">File a Complaint ↗</button>
       </div>
+      </div>
     </nav>
 
     <section class="hero" id="home">
       <div class="hero-left">
-        <div class="eyebrow">
-          <div class="dot-live"></div><span data-i18n="hero_eyebrow">Live · AI-Powered Grievance Platform</span>
-        </div>
-        <h1 class="hero-h1" data-i18n="hero_h1">Your Grievance.<br><span class="s">Heard.</span> Tracked.<br><span
-            class="g">Resolved.</span></h1>
-        <p class="hero-sub" data-i18n="hero_sub">India's AI-powered citizen grievance platform. File complaints in any
-          language — via app, voice, or SMS — with zero tolerance for misrouting, delays, or corruption.</p>
+        <div class="eyebrow"><div class="dot-live"></div><span>PUBLIC SERVICE INTELLIGENCE / BHOPAL MODEL</span></div>
+        <h1 class="hero-h1">Find the cause.<br><span class="s">Prevent the next</span><br><span class="g">complaint.</span></h1>
+        <p class="hero-sub">Jan Adhikar connects recurring public grievances to the service failures behind them — helping authorities move beyond complaint resolution towards measurable prevention.</p>
         <div class="hero-stats">
           <div class="hstat">
-            <div class="hstat-num">95%+</div>
-            <div class="hstat-lbl" data-i18n="stat1">AI classification accuracy</div>
+            <div class="hstat-num" id="landing-total">—</div>
+            <div class="hstat-lbl">Synthetic complaints</div>
           </div>
           <div class="hstat">
-            <div class="hstat-num">&lt;48hr</div>
-            <div class="hstat-lbl" data-i18n="stat2">Average resolution time</div>
+            <div class="hstat-num" id="landing-clusters">—</div>
+            <div class="hstat-lbl">Repeat clusters</div>
           </div>
           <div class="hstat">
-            <div class="hstat-num">70%↓</div>
-            <div class="hstat-lbl" data-i18n="stat3">Manual triage reduction</div>
+            <div class="hstat-num" id="landing-hotspots">—</div>
+            <div class="hstat-lbl">Areas under observation</div>
           </div>
         </div>
         <div class="hero-ctas">
-          <button class="hero-btn-p" onclick="showAuth('file')" data-i18n="cta_file">📋 File a Complaint ↗</button>
-          <button class="hero-btn-s" onclick="showAuth('track')" data-i18n="cta_track">🔍 Track Complaint</button>
+          <button class="hero-btn-p" onclick="showAdminLogin();window.scrollTo(0,0)">Explore Intelligence ↗</button>
+          <button class="hero-btn-s" onclick="showAuth('file')">File a Grievance</button>
         </div>
         <div class="hero-chips">
-          <div class="chip">🤖 AI Classification</div>
-          <div class="chip">🔗 Blockchain Records</div>
-          <div class="chip">🎙️ Voice Filing</div>
-          <div class="chip">📵 Offline SMS</div>
-          <div class="chip">🔒 Secure Login</div>
-          <div class="chip">📜 RTI Auto-suggest</div>
+          <div class="chip">Repeat pattern detection</div><div class="chip">Evidence-linked hypotheses</div>
+          <div class="chip">Officer-reviewed actions</div><div class="chip">Synthetic demonstration data</div>
         </div>
       </div>
 
@@ -3696,12 +3857,12 @@
             <div class="act-head-left">
               <div class="act-icon">📡</div>
               <div>
-                <div class="act-title">Live Activity</div>
-                <div class="act-sub">Recent resolutions</div>
+                <div class="act-title">Field signals</div>
+                <div class="act-sub">Illustrative synthetic records</div>
               </div>
             </div>
             <div class="live-badge">
-              <div class="live-dot"></div><span class="live-txt">LIVE</span>
+              <div class="live-dot"></div><span class="live-txt">DEMO</span>
             </div>
           </div>
           <div class="act-body">
@@ -3739,12 +3900,31 @@
             </div>
           </div>
           <div class="act-foot">
-            <div class="act-foot-lbl">Complaints resolved today</div>
-            <div class="act-foot-num">1,284</div>
+            <div class="act-foot-lbl">Connected signals</div>
+            <div class="act-foot-num" id="landing-signal-total">—</div>
           </div>
         </div>
       </div>
     </section>
+
+    <section class="editorial-section" id="how-it-works">
+      <div class="editorial-heading"><span class="editorial-kicker">FROM REPORT TO PREVENTION</span><h2>One connected public-service loop.</h2><p>Patterns are surfaced for human review. Root-cause suggestions remain hypotheses, not verified findings.</p></div>
+      <div class="workflow-grid">
+        <article><span>01 / COLLECT</span><h3>Listen to residents</h3><p>Citizens file and track service complaints through the existing demo flow.</p></article>
+        <article><span>02 / DETECT</span><h3>Find recurring signals</h3><p>Group related reports by service, place and department for review.</p></article>
+        <article><span>03 / INVESTIGATE</span><h3>Review the evidence</h3><p>Inspect supporting complaint references and a clearly labelled hypothesis.</p></article>
+        <article><span>04 / PREVENT</span><h3>Track a response</h3><p>Officers can record a proposed, accepted, rejected or implemented action.</p></article>
+      </div>
+    </section>
+
+    <section class="editorial-section intelligence-preview" id="home-intelligence">
+      <div class="editorial-heading"><span class="editorial-kicker">INTELLIGENCE DESK / DEMO</span><h2>Repeated problems deserve a closer look.</h2><p>Snapshot values are calculated from the bundled synthetic dataset using the existing intelligence engine.</p></div>
+      <div class="preview-grid"><div><span class="editorial-kicker">REPEAT COMPLAINT CLUSTERS</span><div id="landing-cluster-preview" aria-live="polite">Loading synthetic sample…</div></div>
+      <aside><span class="editorial-kicker">PREVENTIVE RESPONSE</span><h3>From pattern to officer review</h3><p>Recommendations include supporting evidence and remain subject to officer decision. The demo does not take automatic action or claim causal impact.</p><button class="hero-btn-p" onclick="showAdminLogin();window.scrollTo(0,0)">Open Intelligence Centre ↗</button></aside></div>
+    </section>
+
+    <section class="editorial-access" id="citizen-access"><div><span class="editorial-kicker">CITIZEN ACCESS</span><h2>Make a service issue visible.</h2><p>File a grievance or return to follow an existing complaint.</p></div><div><button class="hero-btn-p" onclick="showAuth('file')">File a grievance ↗</button><button class="hero-btn-s" onclick="showAuth('track')">Track a complaint</button></div></section>
+    <section class="editorial-access officer-access"><div><span class="editorial-kicker">OFFICER WORKSPACE</span><h2>Review patterns. Coordinate a response.</h2><p>Inspect assigned demo cases, review recurring signals, and record intervention decisions.</p></div><button class="hero-btn-s" onclick="showAuthorityLogin();window.scrollTo(0,0)">Officer access →</button></section>
 
     <!-- LIVE HEATMAP SECTION (MOVED TO HOME) -->
     <section class="features" id="home-heatmap-section" style="padding:0 48px 80px; background:var(--white);">
@@ -3792,15 +3972,15 @@
     </section>
 
     <div class="trust-bar reveal">
-      <div class="ti-item">🏛️ Ministry of Electronics &amp; IT aligned</div>
+      <div class="ti-item">Synthetic sample records</div>
       <div class="ti-div"></div>
-      <div class="ti-item">🔗 Hyperledger Fabric blockchain</div>
+      <div class="ti-item">Rule-based repeat grouping</div>
       <div class="ti-div"></div>
-      <div class="ti-item">🤖 IndicBERT multilingual AI</div>
+      <div class="ti-item">Officer-reviewed hypotheses</div>
       <div class="ti-div"></div>
-      <div class="ti-item">📵 Works without internet via SMS</div>
+      <div class="ti-item">No live government integration</div>
       <div class="ti-div"></div>
-      <div class="ti-item">🔒 Securely Encrypted</div>
+      <div class="ti-item">Demonstration only</div>
     </div>
 
     <section class="features" id="features">
@@ -4006,15 +4186,14 @@
               <span id="send-lbl" data-i18n="auth_send_otp">Send OTP via SMS</span>
               <div class="spin" id="send-spin"></div>
             </button>
-            <div class="demo-hint" data-i18n="auth_demo_hint">🧪 Demo mode — enter any 10-digit number, then any 6-digit
-              OTP to continue.</div>
+            <div class="demo-hint" data-i18n="auth_demo_hint">🧪 Public demo only: the OTP is generated locally in this browser. No SMS is sent and this is not identity verification.</div>
             <p class="hint" data-i18n="auth_terms">By continuing you agree to our <a href="#">Terms</a> &amp; <a
-                href="#">Privacy Policy</a>.<br>OTP will be sent to your registered mobile number.</p>
+                href="#">Privacy Policy</a>.<br>No SMS is sent by this demonstration.</p>
           </div>
 
           <!-- Step 2 -->
           <div class="astep" id="as2">
-            <p style="font-size:.8rem;color:var(--ink-light);margin-bottom:3px;" data-i18n="auth_otp_sent">OTP sent to
+            <p style="font-size:.8rem;color:var(--ink-light);margin-bottom:3px;" data-i18n="auth_otp_sent">Demo OTP generated locally. No SMS was sent.
             </p>
             <p style="font-weight:600;font-size:.95rem;color:var(--ink);margin-bottom:16px;" id="otp-ph"></p>
 
@@ -4380,8 +4559,8 @@
             <label>Password</label>
             <input type="password" class="form-inp" id="admin-pass" placeholder="Enter password" />
           </div>
-          <div class="demo-hint" style="margin-bottom:16px;">🧪 Demo: Use <strong>admin@janadhikar.gov.in</strong> /
-            <strong>admin123</strong></div>
+          <div class="demo-hint" style="margin-bottom:16px;">🧪 Public demonstration credentials: <strong>admin@janadhikar.gov.in</strong> /
+            <strong>admin123</strong>. Login is checked entirely in this browser; it is not real authentication or access control. Do not treat this account as secure.</div>
           <button class="btn-main" onclick="adminLogin()">🔐 Login to Dashboard</button>
         </div>
       </div>
@@ -4492,7 +4671,7 @@
             <input type="password" class="form-inp" id="officer-pass" placeholder="Enter password" />
           </div>
           <div class="demo-hint" style="margin-bottom:16px; text-align:left; line-height:1.6; background:#EFF6FF; padding:12px; border-radius:8px;">
-            <div style="font-weight:600; margin-bottom:8px; color:var(--ink);">🧪 Demo Accounts (Password: officer123)</div>
+            <div style="font-weight:600; margin-bottom:8px; color:var(--ink);">🧪 Public demonstration credentials (password: officer123). Login is checked entirely in this browser; this is not real authentication or access control. Do not treat these accounts as secure.</div>
             <div style="display:grid; grid-template-columns:1fr; gap:6px; font-size:0.8rem; color:var(--ink-light);">
               <div><strong>PWD-BPL-001</strong> (Roads, Bhopal)</div>
               <div><strong>WTR-IND-002</strong> (Water Supply, Indore)</div>
@@ -4539,11 +4718,25 @@
 
     /* ── PAGE ROUTING ── */
     function showPage(id) {
+      closeLandingMenu();
       document.querySelectorAll('.page').forEach(p => { p.style.display = ''; p.classList.remove('active'); });
       document.getElementById(id).classList.add('active');
       window.scrollTo(0, 0);
     }
+    function toggleLandingMenu() {
+      const panel = document.getElementById('nav-panel');
+      const button = document.querySelector('.nav-menu-toggle');
+      const open = panel.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+    function closeLandingMenu() {
+      const panel = document.getElementById('nav-panel');
+      const button = document.querySelector('.nav-menu-toggle');
+      if (panel && button) { panel.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-label', 'Open navigation menu'); }
+    }
     function goHome() {
+      closeLandingMenu();
       document.querySelectorAll('.page').forEach(p => { p.style.display = ''; p.classList.remove('active'); });
       document.getElementById('page-home').classList.add('active');
       window.scrollTo(0, 0);
@@ -4600,7 +4793,7 @@
         document.getElementById('otp-ph').textContent = '+91 ' + phone.slice(0, 5) + ' ' + phone.slice(5);
         document.getElementById('demo-otp-display').textContent = generatedOTP;
         document.getElementById('auth-head').textContent = 'Enter Your OTP';
-        document.getElementById('auth-subhead').textContent = 'A 6-digit code has been sent to your number.';
+        document.getElementById('auth-subhead').textContent = 'Demo OTP generated locally. No SMS was sent and no identity service was contacted.';
         switchStep('as2'); setDots(2); initOTP(); startTimer();
       }, 1400);
     }
@@ -4648,8 +4841,8 @@
       setTimeout(() => {
         setLoad('ver-btn', 'ver-spin', 'ver-lbl', false);
         clearInterval(authTimer);
-        document.getElementById('auth-head').textContent = 'Verified!';
-        document.getElementById('auth-subhead').textContent = 'Your identity has been confirmed. You\'re all set.';
+        document.getElementById('auth-head').textContent = 'Demo code accepted';
+        document.getElementById('auth-subhead').textContent = 'This browser demonstration did not contact an SMS or identity verification service.';
         switchStep('as3'); setDots(3);
       }, 1500);
     }
@@ -5902,8 +6095,8 @@
       auth_mobile_label: "Mobile Number",
       auth_send_otp: "Send OTP via SMS",
       auth_demo_hint: "🧪 Demo mode — enter any 10-digit number, then any 6-digit OTP to continue.",
-      auth_terms: "By continuing you agree to our Terms & Privacy Policy. OTP will be sent to your registered mobile number.",
-      auth_otp_sent: "OTP sent to",
+      auth_terms: "Demonstration only. No SMS is sent and this does not verify identity.",
+      auth_otp_sent: "Demo OTP generated locally. No SMS was sent.",
       auth_demo_otp_label: "🧪 Demo OTP — use this code",
       auth_demo_otp_sub: "Enter this 6-digit code below to continue",
       auth_enter_otp: "Enter 6-digit OTP",
@@ -6398,6 +6591,18 @@
        AREA COORDINATES (real lat/lng + zoom)
     ══════════════════════════════════════════════ */
     const CITY_DATASET_REPORT = JAIntelligence.installSyntheticCityRecords(AREA_ISSUES);
+    function renderLandingIntelligenceSnapshot() {
+      const records = JAIntelligence.recordsFromAreaIssues(AREA_ISSUES);
+      const clusters = JAIntelligence.clusterComplaints(records);
+      const areas = new Set(records.map(record => `${record.city}|${record.locality}`));
+      document.getElementById('landing-total').textContent = records.length;
+      document.getElementById('landing-signal-total').textContent = records.length;
+      document.getElementById('landing-clusters').textContent = clusters.length;
+      document.getElementById('landing-hotspots').textContent = areas.size;
+      const preview = document.getElementById('landing-cluster-preview');
+      preview.innerHTML = clusters.slice(0, 3).map(cluster => `<article class="landing-cluster"><strong>${JAIntelligence.escapeHTML(cluster.service)} · ${JAIntelligence.escapeHTML(cluster.location)}</strong><span>${cluster.count} related reports · Hypothesis for officer review</span><span>Evidence references: ${JAIntelligence.escapeHTML(cluster.complaintIds.slice(0, 3).join(', '))}</span></article>`).join('') || '<p>No recurring patterns meet the current sample threshold.</p>';
+    }
+    document.addEventListener('DOMContentLoaded', renderLandingIntelligenceSnapshot);
     const AREA_COORDS = {
       'Maharashtra': {
         'Pune': [18.5204, 73.8567, 14],
@@ -7193,11 +7398,12 @@
       if (top.length === 0) { alertEl.style.display = 'none'; return; }
 
       alertEl.style.display = 'block';
+      const esc = JAIntelligence.escapeHTML;
       resultsEl.innerHTML = top.map(m => `
     <div class="dup-card">
       <span class="dup-card-match">${Math.round(m.similarity * 100)}% match</span>
-      <div class="dup-card-title">${m.title}</div>
-      <div class="dup-card-meta">${m.cat} · ${m.area}, ${m.state} · ${m.status} · ${m.date}</div>
+      <div class="dup-card-title">${esc(m.title)}</div>
+      <div class="dup-card-meta">${esc(m.cat)} · ${esc(m.area)}, ${esc(m.state)} · ${esc(m.status)} · ${esc(m.date)}</div>
     </div>`).join('');
     }
 
@@ -7484,19 +7690,20 @@
     }
 
     function updateOfficerStatus(id, status) {
-      if (!status) return;
-      alert(`✅ Status of ${id} updated to "${status}". Blockchain record updated.`);
+      const allowed = ['Pending', 'In Progress', 'Resolved'];
+      if (!currentOfficer || !allowed.includes(status) || !getOfficerComplaints().some(item => item.id === id)) return;
+      alert(`Demo only: status change for ${id} was simulated as “${status}”. No external system or blockchain was updated.`);
     }
 
     function simulateGPS(id) {
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(pos => {
-          alert(`📍 GPS Check-in recorded for ${id}\nLat: ${pos.coords.latitude.toFixed(4)}\nLng: ${pos.coords.longitude.toFixed(4)}\nTimestamp: ${new Date().toLocaleString()}\n\n🔗 Location hash logged to blockchain.`);
+          alert(`Demo only: GPS check-in for ${id}\nLat: ${pos.coords.latitude.toFixed(4)}\nLng: ${pos.coords.longitude.toFixed(4)}\nTimestamp: ${new Date().toLocaleString()}\n\nNo location hash or blockchain record was created.`);
         }, () => {
-          alert(`📍 GPS Check-in simulated for ${id}\nLat: 23.2599\nLng: 77.4126\nTimestamp: ${new Date().toLocaleString()}\n\n🔗 Location hash logged to blockchain.`);
+          alert(`Demo only: simulated GPS check-in for ${id}\nLat: 23.2599\nLng: 77.4126\nTimestamp: ${new Date().toLocaleString()}\n\nNo location hash or blockchain record was created.`);
         });
       } else {
-        alert(`📍 GPS Check-in simulated for ${id}\nLat: 23.2599, Lng: 77.4126\n🔗 Logged to blockchain.`);
+        alert(`Demo only: simulated GPS check-in for ${id}\nLat: 23.2599, Lng: 77.4126\nNo external record was created.`);
       }
     }
 
@@ -7505,7 +7712,7 @@
       inp.type = 'file'; inp.accept = 'image/*';
       inp.onchange = () => {
         if (inp.files.length) {
-          alert(`📸 Photo proof uploaded for ${id}\nFile: ${inp.files[0].name}\nSize: ${(inp.files[0].size / 1024).toFixed(1)} KB\n\n🔗 Photo hash stored on blockchain for verification.`);
+          alert(`Demo only: selected photo for ${id}\nFile: ${inp.files[0].name}\nSize: ${(inp.files[0].size / 1024).toFixed(1)} KB\n\nThe file was not uploaded or stored externally.`);
         }
       };
       inp.click();
